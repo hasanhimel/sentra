@@ -1,0 +1,11 @@
+{
+  "source": "synthetic seed data",
+  "split": "held-out templates (GroupKFold)",
+  "n": 528,
+  "combined": {
+    "precision": 1.0,
+    "recall": 0.909,
+    "f1": 0.952
+  },
+  "model_only_f1": 0.76
+}

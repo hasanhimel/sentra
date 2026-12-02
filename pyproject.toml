@@ -1,0 +1,31 @@
+[project]
+name = "sentra"
+version = "0.1.0"
+description = "Stops scam payments before the money leaves a mobile wallet."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Himel Hasan" }]
+requires-python = ">=3.10"
+dependencies = [
+  "fastapi>=0.110",
+  "uvicorn>=0.29",
+  "pydantic>=2.6",
+  "scikit-learn>=1.4",
+  "networkx>=3.2",
+  "numpy>=1.26",
+  "joblib>=1.3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "httpx>=0.27"]
+transformer = ["torch>=2.2", "transformers>=4.40", "datasets>=2.18"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["sentra*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
