@@ -3,11 +3,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/hasanhimel/sentra/actions/workflows/ci.yml"><img src="https://github.com/hasanhimel/sentra/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <img src="https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white" alt="Python 3.10+">
-  <img src="https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white" alt="FastAPI">
-  <img src="https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white" alt="Docker ready">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT license"></a>
+  <a href="https://github.com/hasanhimel/sentra/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/hasanhimel/sentra/ci.yml?branch=main&style=flat-square&label=tests&color=0a0a0a&labelColor=525252" alt="Tests"></a>
+  <img src="https://img.shields.io/badge/python-3.10%2B-0a0a0a?style=flat-square&logo=python&logoColor=white&labelColor=525252" alt="Python 3.10+">
+  <img src="https://img.shields.io/badge/FastAPI-0a0a0a?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI">
+  <img src="https://img.shields.io/badge/Docker-ready-0a0a0a?style=flat-square&logo=docker&logoColor=white&labelColor=525252" alt="Docker ready">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-0a0a0a?style=flat-square&labelColor=525252" alt="MIT license"></a>
 </p>
 
 <p align="center">
@@ -40,19 +40,19 @@ Sentra acts in the few seconds **before** the customer taps *Confirm*, which is 
 
 | Decision | When | What the customer sees |
 |:--|:--|:--|
-| 🟢 **allow** | risk below 0.35 | Nothing. The payment goes through. |
-| 🟡 **warn** | risk 0.35 to 0.70 | A pause screen with the specific reasons. They can still go ahead. |
-| 🔴 **hold** | risk 0.70 or more | A 60-minute cooling-off period with a *Cancel* button. The money stays in their wallet. |
+| ○ **allow** | risk below 0.35 | Nothing. The payment goes through. |
+| ◐ **warn** | risk 0.35 to 0.70 | A pause screen with the specific reasons. They can still go ahead. |
+| ● **hold** | risk 0.70 or more | A 60-minute cooling-off period with a *Cancel* button. The money stays in their wallet. |
 
 The customer always stays in control: a warning can be overridden, and a hold can be cancelled.
 
 ## See it work
 
 <p align="center">
-  <img src="docs/assets/pause-screen.svg" width="100%" alt="A generic wallet app: sending 15,000 taka to a new number during a call. Sentra shows four reasons in Bangla and English, and the risk adds up to 0.905, so the payment is held for 60 minutes.">
+  <img src="docs/assets/pause-screen.svg" width="100%" alt="An iPhone with a generic wallet app: sending 15,000 taka to a new number during a call. Sentra shows four reasons in Bangla and English, and the risk adds up to 0.905, so the payment is held for 60 minutes.">
 </p>
 
-The reasons, weights and risk score in this animation are the API's real output for this payment. You can reproduce it with the [example](#example) below. The wallet screens are a generic mock-up, not any provider's app.
+The reasons, weights and risk score in this animation are the API's real output for this payment. You can reproduce it with the [example](#example) below. The iPhone screens are a generic mock-up, not any provider's app.
 
 ## How it works
 
@@ -177,6 +177,7 @@ It is built for Bangladesh (Bangla, Banglish, ৳), but the same pattern (phone-
 ### Where it fits in a payment
 
 ```mermaid
+%%{init: {"theme": "neutral"}}%%
 sequenceDiagram
     autonumber
     actor C as Customer

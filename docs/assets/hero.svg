@@ -2,10 +2,12 @@
   <title id="t">Sentra: stops scam payments before the money leaves a mobile wallet</title>
   <desc id="d">Animation: three payments pass through Sentra's check. A small payment to a saved contact is allowed, a payment to a new number gets a warning, and a large payment to a new number during a call, after a scam SMS, is put on hold and the money stays in the sender's wallet.</desc>
   <style>
-    .f{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue','Noto Sans','Noto Sans Bengali','Kohinoor Bangla','Nirmala UI',Arial,sans-serif}
-    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-    .flow{stroke-dasharray:6 8;animation:flow 1.1s linear infinite}
-    @keyframes flow{to{stroke-dashoffset:-14}}
+    .f{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter','Helvetica Neue',Helvetica,Arial,'Noto Sans Bengali','Kohinoor Bangla','Nirmala UI',sans-serif}
+    .m{font-family:'SF Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+    .hl{fill:none;stroke:#0A0A0A;stroke-width:1}
+    .hl2{fill:none;stroke:#D4D4D4;stroke-width:1}
+    .flow{stroke-dasharray:2 5;animation:flow 1.1s linear infinite}
+    @keyframes flow{to{stroke-dashoffset:-7}}
     .ph{opacity:0;animation:ph 12s infinite both}
     .cap{opacity:0;animation:cap 12s infinite both}
     .d1{animation-delay:4s}.d2{animation-delay:8s}
@@ -18,102 +20,107 @@
     @keyframes cW{0%{transform:translateX(0);opacity:0}3%{opacity:1}11%,24%{transform:translateX(150px)}30%{transform:translateX(330px);opacity:1}33%,100%{transform:translateX(330px);opacity:0}}
     @keyframes cH{0%{transform:translateX(0);opacity:0}3%{opacity:1}11%,22%{transform:translateX(150px)}29%{transform:translateX(0);opacity:1}33%,100%{transform:translateX(0);opacity:0}}
     .ring{transform-box:fill-box;transform-origin:center;animation:ring 12s infinite both}
-    @keyframes ring{0%,9%{transform:scale(.8);opacity:0}13%{opacity:.9}29%{transform:scale(1.25);opacity:0}100%{opacity:0}}
+    @keyframes ring{0%,9%{transform:scale(.85);opacity:0}13%{opacity:1}29%{transform:scale(1.3);opacity:0}100%{opacity:0}}
     .blink{animation:blink 1.6s ease-in-out infinite}
-    @keyframes blink{50%{opacity:.35}}
+    @keyframes blink{50%{opacity:.2}}
   </style>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0B1220"/><stop offset="1" stop-color="#0F1C35"/>
-    </linearGradient>
-    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1" fill="#1C2A47"/>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#F3F3F3" stroke-width="1"/>
     </pattern>
-    <path id="shield" d="M890 136 l46 16 v36 c0 32 -21 52 -46 62 c-25 -10 -46 -30 -46 -62 v-36z"/>
+    <path id="shield" d="M890 138 l44 15 v35 c0 31 -20 50 -44 60 c-24 -10 -44 -29 -44 -60 v-35z"/>
   </defs>
 
-  <rect width="1200" height="380" rx="20" fill="url(#bg)"/>
-  <rect width="1200" height="380" rx="20" fill="url(#dots)"/>
+  <rect x=".5" y=".5" width="1199" height="379" rx="20" fill="#FFFFFF" stroke="#E5E5E5"/>
+  <rect x="1" y="1" width="1198" height="378" rx="20" fill="url(#grid)"/>
 
-  <!-- left: wordmark -->
-  <g class="f">
-    <text x="64" y="122" font-size="66" font-weight="800" fill="#E6EDF7" letter-spacing="-1.5">Sentra</text>
-    <text x="64" y="166" font-size="22" fill="#A9B8D0">Stops scam payments before the money</text>
-    <text x="64" y="196" font-size="22" fill="#A9B8D0">leaves a mobile wallet.</text>
-
-    <g font-size="13" fill="#CFE0F5">
-      <rect x="64" y="226" width="164" height="30" rx="15" fill="#13213B" stroke="#25395F"/>
-      <text x="146" y="246" text-anchor="middle">Payment risk engine</text>
-      <rect x="238" y="226" width="226" height="30" rx="15" fill="#13213B" stroke="#25395F"/>
-      <text x="351" y="246" text-anchor="middle">Bangla scam-message detector</text>
-      <rect x="64" y="266" width="164" height="30" rx="15" fill="#13213B" stroke="#25395F"/>
-      <text x="146" y="286" text-anchor="middle">Mule-ring detection</text>
-      <rect x="238" y="266" width="226" height="30" rx="15" fill="#13213B" stroke="#25395F"/>
-      <text x="351" y="286" text-anchor="middle">Reasons in বাংলা and English</text>
-    </g>
-    <text x="64" y="338" font-size="13" fill="#6F82A3" class="m">Python 3.11 · FastAPI · scikit-learn · NetworkX</text>
+  <!-- crop marks -->
+  <g stroke="#0A0A0A" stroke-width="1">
+    <path d="M24 40V24H40M1160 24H1176V40M1176 340V356H1160M40 356H24V340" fill="none"/>
   </g>
 
-  <!-- right: animated scene -->
-  <rect x="620" y="36" width="544" height="308" rx="18" fill="#0E1830" stroke="#22304D"/>
+  <!-- left -->
+  <g class="f">
+    <text x="64" y="70" font-size="11" fill="#8A8A8A" letter-spacing="2" class="m">PRE-PAYMENT RISK CHECK / v0.1</text>
+    <text x="62" y="138" font-size="72" font-weight="600" fill="#0A0A0A" letter-spacing="-3">Sentra</text>
+    <text x="64" y="178" font-size="21" font-weight="300" fill="#525252">Stops scam payments before the money</text>
+    <text x="64" y="206" font-size="21" font-weight="300" fill="#525252">leaves a mobile wallet.</text>
+
+    <g font-size="12.5" fill="#262626">
+      <rect x="64.5" y="232.5" width="160" height="28" rx="14" class="hl2"/>
+      <text x="144.5" y="251" text-anchor="middle">Payment risk engine</text>
+      <rect x="234.5" y="232.5" width="222" height="28" rx="14" class="hl2"/>
+      <text x="345.5" y="251" text-anchor="middle">Bangla scam-message detector</text>
+      <rect x="64.5" y="270.5" width="160" height="28" rx="14" class="hl2"/>
+      <text x="144.5" y="289" text-anchor="middle">Mule-ring detection</text>
+      <rect x="234.5" y="270.5" width="222" height="28" rx="14" class="hl2"/>
+      <text x="345.5" y="289" text-anchor="middle">Reasons in বাংলা and English</text>
+    </g>
+    <line x1="64" y1="322.5" x2="456" y2="322.5" stroke="#E5E5E5"/>
+    <text x="64" y="342" font-size="11.5" fill="#8A8A8A" class="m">Python 3.11 · FastAPI · scikit-learn · NetworkX</text>
+  </g>
+
+  <!-- right panel -->
+  <rect x="620.5" y="36.5" width="543" height="307" rx="18" fill="#FFFFFF" stroke="#E5E5E5"/>
 
   <!-- decision pills -->
-  <g class="f" font-size="13" font-weight="700" text-anchor="middle">
-    <g class="ph"><rect x="770" y="56" width="240" height="32" rx="16" fill="#0F2E22" stroke="#22C55E"/><text x="890" y="77" fill="#4ADE80">ALLOW · goes through</text></g>
-    <g class="ph d1"><rect x="740" y="56" width="300" height="32" rx="16" fill="#33260B" stroke="#F5A524"/><text x="890" y="77" fill="#FBBF4A">WARN · pause screen with reasons</text></g>
-    <g class="ph d2"><rect x="755" y="56" width="270" height="32" rx="16" fill="#3A1418" stroke="#EF4444"/><text x="890" y="77" fill="#F87171">HOLD · 60-min cooling-off</text></g>
+  <g class="f" font-size="12" font-weight="500" text-anchor="middle" letter-spacing=".5">
+    <g class="ph"><rect x="790.5" y="58.5" width="199" height="28" rx="14" fill="#FFFFFF" stroke="#0A0A0A"/><text x="890" y="77" fill="#0A0A0A">○  ALLOW · goes through</text></g>
+    <g class="ph d1"><rect x="755.5" y="58.5" width="269" height="28" rx="14" fill="#F5F5F5" stroke="#0A0A0A" stroke-dasharray="3 3"/><text x="890" y="77" fill="#0A0A0A">◐  WARN · pause screen with reasons</text></g>
+    <g class="ph d2"><rect x="775" y="58" width="230" height="29" rx="14.5" fill="#0A0A0A"/><text x="890" y="77" fill="#FFFFFF">●  HOLD · 60-min cooling-off</text></g>
   </g>
 
   <!-- track -->
-  <line x1="718" y1="190" x2="1056" y2="190" stroke="#2A3A5C" stroke-width="2" class="flow"/>
+  <line x1="712" y1="190.5" x2="1058" y2="190.5" stroke="#BDBDBD" class="flow"/>
+  <g stroke="#0A0A0A"><path d="M800 186v9M980 186v9"/></g>
 
-  <!-- sender phone -->
+  <!-- sender: iPhone outline -->
   <g>
-    <rect x="652" y="132" width="64" height="116" rx="13" fill="#13213B" stroke="#3A5280" stroke-width="2"/>
-    <rect x="660" y="146" width="48" height="84" rx="5" fill="#0B1426"/>
-    <rect x="668" y="158" width="32" height="5" rx="2.5" fill="#3A5280"/>
-    <rect x="668" y="170" width="22" height="5" rx="2.5" fill="#2A3D63"/>
-    <rect x="668" y="208" width="32" height="12" rx="6" fill="#2DD4BF"/>
-    <circle cx="684" cy="240" r="3" fill="#3A5280"/>
+    <rect x="652.5" y="128.5" width="58" height="122" rx="14" class="hl"/>
+    <rect x="656.5" y="132.5" width="50" height="114" rx="10.5" class="hl2"/>
+    <rect x="671" y="137" width="21" height="6" rx="3" fill="#0A0A0A"/>
+    <line x1="664" y1="160.5" x2="690" y2="160.5" stroke="#0A0A0A"/>
+    <line x1="664" y1="170.5" x2="682" y2="170.5" stroke="#BDBDBD"/>
+    <rect x="663.5" y="218.5" width="36" height="12" rx="6" fill="#0A0A0A"/>
+    <line x1="671" y1="241.5" x2="692" y2="241.5" stroke="#0A0A0A" stroke-linecap="round"/>
   </g>
 
-  <!-- shield gate + phase glows -->
-  <use href="#shield" fill="#14213B" stroke="#2DD4BF" stroke-width="2"/>
-  <use href="#shield" class="ph" fill="#22C55E" fill-opacity=".28" stroke="#22C55E" stroke-width="2"/>
-  <use href="#shield" class="ph d1" fill="#F5A524" fill-opacity=".28" stroke="#F5A524" stroke-width="2"/>
-  <use href="#shield" class="ph d2" fill="#EF4444" fill-opacity=".30" stroke="#EF4444" stroke-width="2"/>
-  <circle cx="890" cy="192" r="58" fill="none" stroke="#22C55E" stroke-width="2" class="ring"/>
-  <circle cx="890" cy="192" r="58" fill="none" stroke="#F5A524" stroke-width="2" class="ring d1"/>
-  <circle cx="890" cy="192" r="58" fill="none" stroke="#EF4444" stroke-width="2" class="ring d2"/>
-  <circle cx="890" cy="190" r="20" fill="none" stroke="#2DD4BF" stroke-opacity=".45" stroke-width="2" stroke-dasharray="3 5"/>
+  <!-- shield + states -->
+  <use href="#shield" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1"/>
+  <use href="#shield" class="ph d1" fill="#EDEDED" stroke="#0A0A0A" stroke-dasharray="3 3"/>
+  <use href="#shield" class="ph d2" fill="#0A0A0A" stroke="#0A0A0A"/>
+  <circle cx="890" cy="192" r="58" class="hl ring"/>
+  <circle cx="890" cy="192" r="58" class="hl ring d1" stroke-dasharray="3 4"/>
+  <circle cx="890" cy="192" r="58" class="hl ring d2" stroke-width="1.5"/>
+  <circle cx="890" cy="190" r="20" fill="none" stroke="#BDBDBD" stroke-dasharray="2 4"/>
 
   <!-- recipient -->
   <g>
-    <circle cx="1090" cy="190" r="32" fill="#13213B" stroke="#3A5280" stroke-width="2"/>
-    <circle cx="1090" cy="180" r="9" fill="#3A5280"/>
-    <path d="M1072 206 c4 -12 32 -12 36 0" fill="#3A5280"/>
+    <circle cx="1090" cy="190" r="31.5" class="hl"/>
+    <circle cx="1090" cy="181" r="8.5" class="hl"/>
+    <path d="M1073.5 207.5 c4 -13 29 -13 33 0" class="hl"/>
   </g>
 
-  <!-- coins (one per phase) -->
-  <g class="f" font-size="15" font-weight="800" text-anchor="middle">
-    <g class="cA"><circle cx="740" cy="190" r="15" fill="#22C55E"/><text x="740" y="195" fill="#06210F">৳</text></g>
-    <g class="cW"><circle cx="740" cy="190" r="15" fill="#F5A524"/><text x="740" y="195" fill="#2B1D02">৳</text></g>
-    <g class="cH"><circle cx="740" cy="190" r="15" fill="#EF4444"/><text x="740" y="195" fill="#2A0507">৳</text></g>
+  <!-- coins -->
+  <g class="f" font-size="14" font-weight="500" text-anchor="middle">
+    <g class="cA"><circle cx="740" cy="190" r="14.5" fill="#FFFFFF" stroke="#0A0A0A"/><text x="740" y="195" fill="#0A0A0A">৳</text></g>
+    <g class="cW"><circle cx="740" cy="190" r="14.5" fill="#D4D4D4" stroke="#0A0A0A"/><text x="740" y="195" fill="#0A0A0A">৳</text></g>
+    <g class="cH"><circle cx="740" cy="190" r="15" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2"/><circle cx="740" cy="190" r="14.5" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.5"/><text x="740" y="195" fill="#0A0A0A">৳</text></g>
   </g>
 
   <!-- labels -->
-  <g class="f" font-size="13" fill="#8A9BB8" text-anchor="middle">
-    <text x="684" y="272">Sender</text>
-    <text x="890" y="272" fill="#CFE0F5" font-weight="600">Sentra check</text>
-    <text x="890" y="290" font-size="12">before the payment is confirmed</text>
-    <text x="1090" y="272">Recipient</text>
+  <g class="f" font-size="12" fill="#737373" text-anchor="middle">
+    <text x="681" y="274">Sender</text>
+    <text x="890" y="274" fill="#0A0A0A" font-weight="500">Sentra check</text>
+    <text x="890" y="291" font-size="11" class="m">before the payment is confirmed</text>
+    <text x="1090" y="274">Recipient</text>
   </g>
 
-  <!-- captions -->
-  <g class="f" font-size="13" fill="#CFE0F5" text-anchor="middle">
-    <text x="892" y="326" class="cap">৳500 to a saved contact</text>
-    <text x="892" y="326" class="cap d1">৳8,000 to a number this person has never paid</text>
-    <text x="892" y="326" class="cap d2">৳15,000 to a new number, on a call, after a scam SMS</text>
+  <line x1="644" y1="306.5" x2="1140" y2="306.5" stroke="#EFEFEF"/>
+  <g class="f" font-size="12.5" fill="#262626" text-anchor="middle">
+    <text x="892" y="329" class="cap">৳500 to a saved contact</text>
+    <text x="892" y="329" class="cap d1">৳8,000 to a number this person has never paid</text>
+    <text x="892" y="329" class="cap d2">৳15,000 to a new number, on a call, after a scam SMS</text>
   </g>
-  <circle cx="1140" cy="58" r="4" fill="#2DD4BF" class="blink"/>
+  <circle cx="1142" cy="56" r="3" fill="#0A0A0A" class="blink"/>
 </svg>
