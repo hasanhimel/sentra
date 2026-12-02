@@ -21,7 +21,13 @@ def test_signals_catch_classic_scams_in_three_scripts():
 
 
 def test_provider_warning_not_to_share_otp_is_not_flagged():
-    assert "ASKS_SECRET" not in {s.code for s in find_signals("Your OTP is 123456. Do not share this code with anyone.")}
+    for warning in (
+        "Your OTP is 123456. Do not share this code with anyone.",
+        "আপনার OTP কাউকে দেবেন না। কোম্পানি কখনো OTP চায় না।",
+        "আপনার ওটিপি ৪৫৬৭৮৯। এই কোড কাউকে বলবেন না।",
+        "Apnar OTP karo sathe share korben na",
+    ):
+        assert "ASKS_SECRET" not in {s.code for s in find_signals(warning)}, warning
 
 
 def test_detector_separates_scam_from_normal():

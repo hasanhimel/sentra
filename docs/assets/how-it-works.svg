@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 540" width="1200" height="540" role="img" aria-labelledby="t d">
+  <title id="t">How Sentra decides</title>
+  <desc id="d">Animated data flow. Five inputs (payment request, sender history, scam reports, the message behind the payment, and the transaction network) feed the risk engine, two of them through the scam-message detector and mule detection. The engine combines the factors with a noisy-OR and returns allow, warn or hold with reasons in Bangla and English.</desc>
+  <style>
+    .f{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue','Noto Sans','Noto Sans Bengali','Kohinoor Bangla','Nirmala UI',Arial,sans-serif}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+    .wire{fill:none;stroke:#2A3A5C;stroke-width:2;stroke-dasharray:5 7;animation:flow 1.2s linear infinite}
+    @keyframes flow{to{stroke-dashoffset:-12}}
+    .core{transform-box:fill-box;transform-origin:center;animation:core 2.4s ease-in-out infinite}
+    @keyframes core{50%{opacity:.35}}
+    .ph{opacity:0;animation:ph 9s infinite both}
+    .d1{animation-delay:3s}.d2{animation-delay:6s}
+    @keyframes ph{0%,9%{opacity:0}13%,31%{opacity:1}36%,100%{opacity:0}}
+  </style>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B1220"/><stop offset="1" stop-color="#0F1C35"/>
+    </linearGradient>
+    <linearGradient id="eng" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#123A3A"/><stop offset="1" stop-color="#0E2230"/>
+    </linearGradient>
+    <path id="p1" d="M330 92 C 530 92, 560 214, 720 214"/>
+    <path id="p2" d="M330 182 C 520 182, 560 252, 720 252"/>
+    <path id="p3" d="M330 272 C 520 272, 560 290, 720 290"/>
+    <path id="p4a" d="M330 362 L 400 362"/>
+    <path id="p4b" d="M650 362 C 690 362, 690 328, 720 328"/>
+    <path id="p5a" d="M330 452 L 400 452"/>
+    <path id="p5b" d="M650 452 C 700 452, 690 366, 720 366"/>
+    <path id="e1" d="M920 290 C 958 290, 952 190, 990 190"/>
+    <path id="e2" d="M920 290 L 990 290"/>
+    <path id="e3" d="M920 290 C 958 290, 952 390, 990 390"/>
+  </defs>
+
+  <rect width="1200" height="540" rx="20" fill="url(#bg)"/>
+
+  <!-- column headers -->
+  <g class="f" font-size="12" font-weight="700" fill="#6F82A3" letter-spacing="1.5">
+    <text x="40" y="44">INPUTS</text>
+    <text x="400" y="44">DETECTORS</text>
+    <text x="720" y="44">ENGINE</text>
+    <text x="990" y="44">DECISION</text>
+  </g>
+
+  <!-- wires -->
+  <g>
+    <use href="#p1" class="wire"/><use href="#p2" class="wire"/><use href="#p3" class="wire"/>
+    <use href="#p4a" class="wire"/><use href="#p4b" class="wire"/>
+    <use href="#p5a" class="wire"/><use href="#p5b" class="wire"/>
+    <use href="#e1" class="wire"/><use href="#e2" class="wire"/><use href="#e3" class="wire"/>
+  </g>
+
+  <!-- input cards -->
+  <g class="f">
+    <g>
+      <rect x="40" y="60" width="290" height="64" rx="12" fill="#111A2E" stroke="#25395F"/>
+      <text x="60" y="88" font-size="15" font-weight="700" fill="#E6EDF7">Payment request</text>
+      <text x="60" y="109" font-size="12.5" fill="#8A9BB8">amount · recipient · on a call right now?</text>
+    </g>
+    <g>
+      <rect x="40" y="150" width="290" height="64" rx="12" fill="#111A2E" stroke="#25395F"/>
+      <text x="60" y="178" font-size="15" font-weight="700" fill="#E6EDF7">Sender history</text>
+      <text x="60" y="199" font-size="12.5" fill="#8A9BB8">usual amounts · people paid before</text>
+    </g>
+    <g>
+      <rect x="40" y="240" width="290" height="64" rx="12" fill="#111A2E" stroke="#25395F"/>
+      <text x="60" y="268" font-size="15" font-weight="700" fill="#E6EDF7">Scam reports</text>
+      <text x="60" y="289" font-size="12.5" fill="#8A9BB8">one report per person per number</text>
+    </g>
+    <g>
+      <rect x="40" y="330" width="290" height="64" rx="12" fill="#111A2E" stroke="#25395F"/>
+      <text x="60" y="358" font-size="15" font-weight="700" fill="#E6EDF7">Message behind the payment</text>
+      <text x="60" y="379" font-size="12.5" fill="#8A9BB8">SMS or chat · বাংলা · English · Banglish</text>
+    </g>
+    <g>
+      <rect x="40" y="420" width="290" height="64" rx="12" fill="#111A2E" stroke="#25395F"/>
+      <text x="60" y="448" font-size="15" font-weight="700" fill="#E6EDF7">Transaction network</text>
+      <text x="60" y="469" font-size="12.5" fill="#8A9BB8">who paid whom, and how fast it moved on</text>
+    </g>
+  </g>
+
+  <!-- detector cards -->
+  <g class="f">
+    <rect x="400" y="330" width="250" height="64" rx="12" fill="#13213B" stroke="#60A5FA"/>
+    <text x="418" y="358" font-size="15" font-weight="700" fill="#E6EDF7">Scam-message detector</text>
+    <text x="418" y="379" font-size="12.5" fill="#9CC3F5">char n-grams + 8 named signals</text>
+    <rect x="400" y="420" width="250" height="64" rx="12" fill="#13213B" stroke="#60A5FA"/>
+    <text x="418" y="448" font-size="15" font-weight="700" fill="#E6EDF7">Mule detection</text>
+    <text x="418" y="469" font-size="12.5" fill="#9CC3F5">fan-in · pass-through · speed → rings</text>
+  </g>
+
+  <!-- engine -->
+  <g class="f">
+    <rect x="720" y="160" width="200" height="260" rx="18" fill="url(#eng)" stroke="#2DD4BF" stroke-width="2"/>
+    <rect x="716" y="156" width="208" height="268" rx="21" fill="none" stroke="#2DD4BF" stroke-opacity=".5" class="core"/>
+    <text x="820" y="200" font-size="18" font-weight="800" fill="#E6EDF7" text-anchor="middle">Risk engine</text>
+    <text x="820" y="222" font-size="12" fill="#7FE7D8" text-anchor="middle">noisy-OR</text>
+    <text x="820" y="262" font-size="15" fill="#E6EDF7" text-anchor="middle" class="m">risk = 1 − ∏(1 − wᵢ)</text>
+    <g font-size="12.5" fill="#A9C7C9" text-anchor="middle">
+      <text x="820" y="302">each factor adds risk</text>
+      <text x="820" y="320">on its own, so every</text>
+      <text x="820" y="338">decision has its reasons</text>
+    </g>
+    <text x="820" y="392" font-size="12" fill="#6F9A9C" text-anchor="middle" class="m">~2.3 ms median</text>
+  </g>
+
+  <!-- outputs -->
+  <g class="f">
+    <rect x="990" y="158" width="176" height="64" rx="12" fill="#0F2E22" stroke="#22C55E"/>
+    <rect x="990" y="158" width="176" height="64" rx="12" fill="#22C55E" fill-opacity=".22" stroke="#4ADE80" stroke-width="2" class="ph"/>
+    <text x="1010" y="186" font-size="16" font-weight="800" fill="#4ADE80">ALLOW</text>
+    <text x="1010" y="207" font-size="12.5" fill="#9FD9B4" class="m">risk &lt; 0.35</text>
+
+    <rect x="990" y="258" width="176" height="64" rx="12" fill="#33260B" stroke="#F5A524"/>
+    <rect x="990" y="258" width="176" height="64" rx="12" fill="#F5A524" fill-opacity=".22" stroke="#FBBF4A" stroke-width="2" class="ph d1"/>
+    <text x="1010" y="286" font-size="16" font-weight="800" fill="#FBBF4A">WARN</text>
+    <text x="1010" y="307" font-size="12.5" fill="#E9CB8C" class="m">0.35 – 0.70</text>
+
+    <rect x="990" y="358" width="176" height="64" rx="12" fill="#3A1418" stroke="#EF4444"/>
+    <rect x="990" y="358" width="176" height="64" rx="12" fill="#EF4444" fill-opacity=".22" stroke="#F87171" stroke-width="2" class="ph d2"/>
+    <text x="1010" y="386" font-size="16" font-weight="800" fill="#F87171">HOLD</text>
+    <text x="1010" y="407" font-size="12.5" fill="#EBA3A3" class="m">≥ 0.70 · 60 min</text>
+
+    <text x="1078" y="460" font-size="12.5" fill="#CFE0F5" text-anchor="middle">+ reasons in বাংলা</text>
+    <text x="1078" y="478" font-size="12.5" fill="#CFE0F5" text-anchor="middle">and English</text>
+  </g>
+
+  <!-- moving data packets -->
+  <g>
+    <circle r="4.5" fill="#E6EDF7"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#p1" xlink:href="#p1"/></animateMotion></circle>
+    <circle r="4.5" fill="#E6EDF7"><animateMotion dur="2.2s" begin="-0.4s" repeatCount="indefinite"><mpath href="#p2" xlink:href="#p2"/></animateMotion></circle>
+    <circle r="4.5" fill="#E6EDF7"><animateMotion dur="2.2s" begin="-0.8s" repeatCount="indefinite"><mpath href="#p3" xlink:href="#p3"/></animateMotion></circle>
+    <circle r="4.5" fill="#60A5FA"><animateMotion dur="0.9s" begin="-0.2s" repeatCount="indefinite"><mpath href="#p4a" xlink:href="#p4a"/></animateMotion></circle>
+    <circle r="4.5" fill="#60A5FA"><animateMotion dur="1.2s" begin="-0.6s" repeatCount="indefinite"><mpath href="#p4b" xlink:href="#p4b"/></animateMotion></circle>
+    <circle r="4.5" fill="#60A5FA"><animateMotion dur="0.9s" begin="-0.5s" repeatCount="indefinite"><mpath href="#p5a" xlink:href="#p5a"/></animateMotion></circle>
+    <circle r="4.5" fill="#60A5FA"><animateMotion dur="1.4s" begin="-0.9s" repeatCount="indefinite"><mpath href="#p5b" xlink:href="#p5b"/></animateMotion></circle>
+    <circle r="5" fill="#4ADE80" opacity="0"><animateMotion dur="9s" begin="0s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.12;1" calcMode="linear"><mpath href="#e1" xlink:href="#e1"/></animateMotion><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.12;0.13;1" dur="9s" begin="0s" repeatCount="indefinite"/></circle>
+    <circle r="5" fill="#FBBF4A" opacity="0"><animateMotion dur="9s" begin="3s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.12;1" calcMode="linear"><mpath href="#e2" xlink:href="#e2"/></animateMotion><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.12;0.13;1" dur="9s" begin="3s" repeatCount="indefinite"/></circle>
+    <circle r="5" fill="#F87171" opacity="0"><animateMotion dur="9s" begin="6s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.12;1" calcMode="linear"><mpath href="#e3" xlink:href="#e3"/></animateMotion><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.12;0.13;1" dur="9s" begin="6s" repeatCount="indefinite"/></circle>
+  </g>
+</svg>

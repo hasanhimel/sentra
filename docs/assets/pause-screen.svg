@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" role="img" aria-labelledby="t d">
+  <title id="t">The pause screen, step by step</title>
+  <desc id="d">Animation. Left: a generic wallet app. The user tries to send 15,000 taka to a new number while on a phone call. Sentra shows a pause screen with four reasons in Bangla and English, then holds the payment for a 60-minute cooling-off period with a cancel button. Right: the four reasons and their weights add up with a noisy-OR: 0.15, then 0.53, then 0.77, then 0.905, which crosses the hold line at 0.70.</desc>
+  <style>
+    .f{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue','Noto Sans','Noto Sans Bengali','Kohinoor Bangla','Nirmala UI',Arial,sans-serif}
+    .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+    .A{animation:A 16s infinite both}.B{animation:B 16s infinite both}.C{animation:C 16s infinite both}
+    @keyframes A{0%,19%{opacity:1}22%,97%{opacity:0}100%{opacity:1}}
+    @keyframes B{0%,20%{opacity:0}23%,58%{opacity:1}61%,100%{opacity:0}}
+    @keyframes C{0%,58%{opacity:0}61%,96%{opacity:1}99%,100%{opacity:0}}
+    .tap{transform-box:fill-box;transform-origin:center;animation:tap 16s infinite both}
+    @keyframes tap{0%,14%{transform:scale(.2);opacity:0}15%{opacity:.6}20%,100%{transform:scale(1.6);opacity:0}}
+    .r1,.r2,.r3,.r4{animation:16s infinite both}
+    .r1{animation-name:r1}.r2{animation-name:r2}.r3{animation-name:r3}.r4{animation-name:r4}
+    @keyframes r1{0%,26%{opacity:0;transform:translateY(10px)}29%,96%{opacity:1;transform:translateY(0)}99%,100%{opacity:0}}
+    @keyframes r2{0%,33%{opacity:0;transform:translateY(10px)}36%,96%{opacity:1;transform:translateY(0)}99%,100%{opacity:0}}
+    @keyframes r3{0%,40%{opacity:0;transform:translateY(10px)}43%,96%{opacity:1;transform:translateY(0)}99%,100%{opacity:0}}
+    @keyframes r4{0%,47%{opacity:0;transform:translateY(10px)}50%,96%{opacity:1;transform:translateY(0)}99%,100%{opacity:0}}
+    .fill{transform-box:fill-box;transform-origin:0 50%;animation:fill 16s infinite both}
+    @keyframes fill{
+      0%,26%{transform:scaleX(0);fill:#22C55E}
+      29%,33%{transform:scaleX(.15);fill:#22C55E}
+      36%,40%{transform:scaleX(.5325);fill:#F5A524}
+      43%,47%{transform:scaleX(.774);fill:#EF4444}
+      50%,96%{transform:scaleX(.905);fill:#EF4444}
+      100%{transform:scaleX(0);fill:#EF4444}}
+    .v1,.v2,.v3,.v4{opacity:0;animation:16s infinite both}
+    .v1{animation-name:v1}.v2{animation-name:v2}.v3{animation-name:v3}.v4{animation-name:v4}
+    @keyframes v1{0%,27%{opacity:0}29%,33%{opacity:1}35%,100%{opacity:0}}
+    @keyframes v2{0%,34%{opacity:0}36%,40%{opacity:1}42%,100%{opacity:0}}
+    @keyframes v3{0%,41%{opacity:0}43%,47%{opacity:1}49%,100%{opacity:0}}
+    @keyframes v4{0%,48%{opacity:0}50%,96%{opacity:1}99%,100%{opacity:0}}
+    .drain{animation:drain 16s infinite both}
+    @keyframes drain{0%,61%{stroke-dashoffset:0}97%,100%{stroke-dashoffset:30}}
+    .blink{animation:blink 1.4s ease-in-out infinite}
+    @keyframes blink{50%{opacity:.3}}
+  </style>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B1220"/><stop offset="1" stop-color="#0F1C35"/>
+    </linearGradient>
+    <clipPath id="screen"><rect x="92" y="62" width="276" height="496" rx="30"/></clipPath>
+  </defs>
+
+  <rect width="1200" height="620" rx="20" fill="url(#bg)"/>
+
+  <!-- phone frame -->
+  <rect x="80" y="40" width="300" height="540" rx="44" fill="#0A1120" stroke="#3A5280" stroke-width="3"/>
+  <rect x="92" y="62" width="276" height="496" rx="30" fill="#F7F9FC"/>
+  <rect x="190" y="48" width="80" height="8" rx="4" fill="#1C2A47"/>
+
+  <g clip-path="url(#screen)" class="f">
+    <!-- ===== Screen A: send money ===== -->
+    <g class="A">
+      <rect x="92" y="62" width="276" height="70" fill="#1E3A5F"/>
+      <text x="112" y="104" font-size="18" font-weight="700" fill="#FFFFFF">Send money</text>
+      <g class="blink"><rect x="262" y="88" width="90" height="24" rx="12" fill="#DC2626"/></g>
+      <text x="307" y="105" font-size="11.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">On a call 03:12</text>
+
+      <text x="112" y="166" font-size="12" fill="#64748B">To</text>
+      <rect x="108" y="174" width="244" height="46" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <text x="122" y="203" font-size="16" fill="#0F172A" class="m">01999999999</text>
+      <rect x="276" y="186" width="66" height="22" rx="11" fill="#FEF3C7"/>
+      <text x="309" y="201" font-size="10.5" fill="#92400E" text-anchor="middle">New number</text>
+
+      <text x="112" y="250" font-size="12" fill="#64748B">Amount</text>
+      <text x="112" y="292" font-size="36" font-weight="800" fill="#0F172A">৳15,000</text>
+
+      <text x="112" y="334" font-size="12" fill="#64748B">SMS that asked for it (optional)</text>
+      <rect x="108" y="342" width="244" height="58" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <text x="122" y="366" font-size="13" fill="#475569">ভাই, ভুল করে আপনার নাম্বারে</text>
+      <text x="122" y="387" font-size="13" fill="#475569">টাকা চলে গেছে, ফেরত দিন</text>
+
+      <rect x="108" y="486" width="244" height="50" rx="25" fill="#1E3A5F"/>
+      <text x="230" y="517" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">Send</text>
+      <circle cx="230" cy="511" r="40" fill="#FFFFFF" class="tap"/>
+    </g>
+
+    <!-- ===== Screen B: pause screen ===== -->
+    <g class="B">
+      <rect x="92" y="62" width="276" height="496" fill="#FFFBEB"/>
+      <rect x="92" y="62" width="276" height="112" fill="#F59E0B"/>
+      <text x="112" y="108" font-size="26" font-weight="800" fill="#1F1300">একটু থামুন</text>
+      <text x="112" y="134" font-size="15" font-weight="600" fill="#1F1300">Wait. This looks like a scam.</text>
+      <text x="112" y="158" font-size="11.5" fill="#3B2500">Sentra found 4 reasons</text>
+
+      <g class="r1">
+        <rect x="106" y="186" width="248" height="56" rx="10" fill="#FFFFFF" stroke="#FCD34D"/>
+        <text x="120" y="209" font-size="13" fill="#1F2937">এই নম্বরে আগে টাকা পাঠাননি</text>
+        <text x="120" y="229" font-size="11.5" fill="#6B7280">You have never paid this number</text>
+      </g>
+      <g class="r2">
+        <rect x="106" y="250" width="248" height="56" rx="10" fill="#FFFFFF" stroke="#FCD34D"/>
+        <text x="120" y="273" font-size="13" fill="#1F2937">আপনি এখন ফোন কলে আছেন</text>
+        <text x="120" y="293" font-size="11.5" fill="#6B7280">You are on a phone call right now</text>
+      </g>
+      <g class="r3">
+        <rect x="106" y="314" width="248" height="56" rx="10" fill="#FFFFFF" stroke="#FCA5A5"/>
+        <text x="120" y="337" font-size="13" fill="#1F2937">মেসেজটি প্রতারণার মতো</text>
+        <text x="120" y="357" font-size="11.5" fill="#6B7280">SMS says money was sent by mistake</text>
+      </g>
+      <g class="r4">
+        <rect x="106" y="378" width="248" height="56" rx="10" fill="#FFFFFF" stroke="#FCA5A5"/>
+        <text x="120" y="401" font-size="13" fill="#1F2937">এই একাউন্ট দ্রুত টাকা সরিয়ে ফেলে</text>
+        <text x="120" y="421" font-size="11.5" fill="#6B7280">This account moves money out fast</text>
+      </g>
+
+      <rect x="108" y="486" width="244" height="50" rx="25" fill="#B91C1C"/>
+      <text x="230" y="517" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">Don't send</text>
+    </g>
+
+    <!-- ===== Screen C: hold ===== -->
+    <g class="C">
+      <rect x="92" y="62" width="276" height="496" fill="#FEF2F2"/>
+      <text x="230" y="118" font-size="20" font-weight="800" fill="#7F1D1D" text-anchor="middle">Payment on hold</text>
+      <text x="230" y="144" font-size="14" fill="#991B1B" text-anchor="middle">পেমেন্ট আটকে রাখা হয়েছে</text>
+
+      <circle cx="230" cy="250" r="66" fill="none" stroke="#FECACA" stroke-width="10"/>
+      <circle cx="230" cy="250" r="66" fill="none" stroke="#DC2626" stroke-width="10" stroke-linecap="round"
+              stroke-dasharray="414.7" transform="rotate(-90 230 250)" class="drain"/>
+      <text x="230" y="252" font-size="34" font-weight="800" fill="#7F1D1D" text-anchor="middle">60</text>
+      <text x="230" y="276" font-size="13" fill="#991B1B" text-anchor="middle">minutes</text>
+
+      <text x="230" y="352" font-size="13" fill="#7F1D1D" text-anchor="middle">Your ৳15,000 is still in your wallet.</text>
+      <text x="230" y="372" font-size="13" fill="#7F1D1D" text-anchor="middle">Hang up and check with someone</text>
+      <text x="230" y="392" font-size="13" fill="#7F1D1D" text-anchor="middle">you trust before it goes through.</text>
+
+      <rect x="108" y="428" width="244" height="50" rx="25" fill="#B91C1C"/>
+      <text x="230" y="459" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">Cancel payment</text>
+      <rect x="108" y="490" width="244" height="46" rx="23" fill="none" stroke="#FCA5A5"/>
+      <text x="230" y="518" font-size="14" fill="#991B1B" text-anchor="middle">Keep waiting</text>
+    </g>
+  </g>
+
+  <!-- ===== Right: how the risk adds up ===== -->
+  <g class="f">
+    <text x="460" y="84" font-size="13" font-weight="700" fill="#6F82A3" letter-spacing="1.5">WHAT SENTRA ADDS UP</text>
+    <text x="460" y="116" font-size="22" font-weight="800" fill="#E6EDF7">Every reason raises the risk on its own</text>
+
+    <g class="m" font-size="14">
+      <g class="r1">
+        <text x="460" y="170" fill="#CFE0F5">NEW_RECIPIENT</text>
+        <rect x="640" y="158" width="300" height="14" rx="7" fill="#1A2742"/>
+        <rect x="640" y="158" width="45" height="14" rx="7" fill="#FBBF4A"/>
+        <text x="1110" y="170" fill="#E6EDF7" text-anchor="end">0.150</text>
+      </g>
+      <g class="r2">
+        <text x="460" y="212" fill="#CFE0F5">ON_CALL</text>
+        <rect x="640" y="200" width="300" height="14" rx="7" fill="#1A2742"/>
+        <rect x="640" y="200" width="135" height="14" rx="7" fill="#FBBF4A"/>
+        <text x="1110" y="212" fill="#E6EDF7" text-anchor="end">0.450</text>
+      </g>
+      <g class="r3">
+        <text x="460" y="254" fill="#CFE0F5">SCAM_MESSAGE</text>
+        <rect x="640" y="242" width="300" height="14" rx="7" fill="#1A2742"/>
+        <rect x="640" y="242" width="155" height="14" rx="7" fill="#F87171"/>
+        <text x="1110" y="254" fill="#E6EDF7" text-anchor="end">0.517</text>
+      </g>
+      <g class="r4">
+        <text x="460" y="296" fill="#CFE0F5">MULE_PATTERN</text>
+        <rect x="640" y="284" width="300" height="14" rx="7" fill="#1A2742"/>
+        <rect x="640" y="284" width="174" height="14" rx="7" fill="#F87171"/>
+        <text x="1110" y="296" fill="#E6EDF7" text-anchor="end">0.581</text>
+      </g>
+    </g>
+
+    <!-- gauge -->
+    <text x="460" y="364" font-size="13" font-weight="700" fill="#6F82A3" letter-spacing="1.5">COMBINED RISK</text>
+    <rect x="460" y="384" width="650" height="34" rx="17" fill="#1A2742"/>
+    <rect x="460" y="384" width="650" height="34" rx="17" fill="#22C55E" class="fill"/>
+    <line x1="687.5" y1="374" x2="687.5" y2="428" stroke="#FBBF4A" stroke-width="2" stroke-dasharray="4 4"/>
+    <line x1="915" y1="374" x2="915" y2="428" stroke="#F87171" stroke-width="2" stroke-dasharray="4 4"/>
+    <g font-size="12" class="m">
+      <text x="573" y="448" fill="#4ADE80" text-anchor="middle">allow</text>
+      <text x="801" y="448" fill="#FBBF4A" text-anchor="middle">warn</text>
+      <text x="1012" y="448" fill="#F87171" text-anchor="middle">hold</text>
+      <text x="687.5" y="466" fill="#8A9BB8" text-anchor="middle">0.35</text>
+      <text x="915" y="466" fill="#8A9BB8" text-anchor="middle">0.70</text>
+    </g>
+
+    <g font-size="26" font-weight="800">
+      <text x="460" y="530" class="v1" fill="#4ADE80">0.150 · allow</text>
+      <text x="460" y="530" class="v2" fill="#FBBF4A">0.533 · warn</text>
+      <text x="460" y="530" class="v3" fill="#F87171">0.774 · hold</text>
+      <text x="460" y="530" class="v4" fill="#F87171">0.905 · HOLD, 60 min</text>
+    </g>
+    <text x="460" y="568" font-size="13.5" fill="#8A9BB8" class="m">risk = 1 − (1−0.150)(1−0.450)(1−0.517)(1−0.581) = 0.905</text>
+  </g>
+</svg>

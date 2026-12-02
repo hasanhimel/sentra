@@ -93,7 +93,11 @@ SIGNALS: tuple[Signal, ...] = (
 
 # Phrases that mark genuine provider messages warning users *not* to share codes.
 # Without this, "Do not share this OTP" would trip ASKS_SECRET.
-_SAFE_SECRET_CONTEXT = _rx(r"do not share", r"never share", r"কাউকে বলবেন না", r"শেয়ার করবেন না")
+_SAFE_SECRET_CONTEXT = _rx(
+    r"do not share", r"don'?t share", r"never share", r"never ask",
+    r"(বলবেন|দেবেন|দিবেন|শেয়ার করবেন) না", r"কখনো .{0,20}চায় না",
+    r"(share|bolben|diben|deben) (korben |koiren )?na\b", r"kokhono .{0,20}chay na",
+)
 
 
 @dataclass

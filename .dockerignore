@@ -1,0 +1,10 @@
+.venv
+.git
+.github
+.pytest_cache
+**/__pycache__
+*.egg-info
+models
+docs
+tests
+data/real*.csv
